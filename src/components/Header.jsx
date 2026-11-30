@@ -1,0 +1,16 @@
+export default function Header() {
+  return (
+    <div class="app-header">
+      <div className="app-header__brand">
+        <a href="#">
+          Resume Builder
+        </a>
+      </div>
+
+      <div className="app-header__file-opts">
+        <button className="btn" type="button">Preview</button>
+        <button className="btn btn--accent" type="button">Download PDF</button>
+      </div>
+    </div>
+  )
+}

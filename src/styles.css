@@ -1,0 +1,27 @@
+:root {
+  --accent-color: red;
+}
+
+.app-header {
+  padding: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid gray;
+}
+
+.btn {
+  background: 0;
+  border: 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+
+  &:hover {
+    cursor: pointer;
+  }
+}
+
+.btn--accent {
+  background: var(--accent-color);
+  color: #fff;
+}

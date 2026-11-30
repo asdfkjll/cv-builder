@@ -1,8 +1,9 @@
 export default function Header() {
   return (
-    <div class="app-header">
+    <header class="app-header">
       <div className="app-header__brand">
         <a href="#">
+          <span className="material-symbols-outlined">document_scanner</span>
           Resume Builder
         </a>
       </div>
@@ -11,6 +12,6 @@ export default function Header() {
         <button className="btn" type="button">Preview</button>
         <button className="btn btn--accent" type="button">Download PDF</button>
       </div>
-    </div>
+    </header>
   )
 }

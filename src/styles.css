@@ -1,27 +1,27 @@
 :root {
-  --accent-color: red;
+  --accent-color: #6956D9;
+  --text-bold-color: #252438;
+  --text-light-color: #7A7A8C;
 }
 
-.app-header {
-  padding: 15px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid gray;
+.material-symbols-outlined {
+  font-family: "Material Symbols Outlined Variable";
+  font-weight: normal;
+  font-style: normal;
+  font-size: 24px; /* Preferred icon size */
+  display: inline-block;
+  /* line-height: 2; */
+  text-transform: none;
+  letter-spacing: normal;
+  word-wrap: normal;
+  white-space: nowrap;
+  direction: ltr;
 }
 
-.btn {
-  background: 0;
-  border: 0;
-  padding: 8px 12px;
-  border-radius: 8px;
-
-  &:hover {
-    cursor: pointer;
-  }
+body {
+  color: var(--text-light-color);
+  font-family: 'Inter Variable', sans-serif;
+  font-weight: 400;
+  font-style: normal;
 }
 
-.btn--accent {
-  background: var(--accent-color);
-  color: #fff;
-}

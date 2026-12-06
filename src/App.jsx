@@ -1,6 +1,6 @@
 import Header from './components/Header.jsx'
 import Navigation from './components/Navigation.jsx'
-import ResumeEditor from './components/ResumeEditor.jsx'
+import ResumeSectionEditor from './components/ResumeEditor.jsx'
 import ResumePreview from './components/ResumePreview.jsx'
 
 function App() {
@@ -9,7 +9,7 @@ function App() {
       <Header />
       <div className="app-body">
         <Navigation />
-        <ResumeEditor activeSection="personal" />
+        <ResumeSectionEditor activeSection="personal" />
         <ResumePreview />
       </div>
     </>

@@ -187,7 +187,7 @@ function SkillsForm() {
   )
 }
 
-export default function ResumeEditor({ activeSection }) {
+export default function ResumeSectionEditor({ activeSection }) {
   let content
 
   switch (activeSection) {

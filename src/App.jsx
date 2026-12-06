@@ -7,9 +7,11 @@ function App() {
   return (
     <>
       <Header />
-      <Navigation />
-      <ResumeEditor activeSection="personal" />
-      <ResumePreview />
+      <div className="app-body">
+        <Navigation />
+        <ResumeEditor activeSection="personal" />
+        <ResumePreview />
+      </div>
     </>
   )
 }

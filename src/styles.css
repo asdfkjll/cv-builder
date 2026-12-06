@@ -1,7 +1,11 @@
 :root {
   --accent-color: #6956D9;
+  --accent-color-transparent: #6956D935;
   --text-bold-color: #252438;
   --text-light-color: #7A7A8C;
+  --border-light-color: #d4d4df;
+  --bg-gray-color: #fbfbfc;
+  --bg-dark-gray-color: #eff1f4;
 }
 
 .material-symbols-outlined {
@@ -10,12 +14,16 @@
   font-style: normal;
   font-size: 24px; /* Preferred icon size */
   display: inline-block;
-  /* line-height: 2; */
+  line-height: 1;
   text-transform: none;
   letter-spacing: normal;
   word-wrap: normal;
   white-space: nowrap;
   direction: ltr;
+  vertical-align: middle;
+}
+
+#root {
 }
 
 body {
@@ -25,3 +33,247 @@ body {
   font-style: normal;
 }
 
+.btn {
+  background: 0;
+  border: 1px solid var(--border-light-color);
+  border-radius: 8px;
+  padding: 12px 20px;
+  vertical-align: middle;
+  cursor: pointer;
+
+  .btn-icon {
+    margin-right: 5px;
+  }
+}
+
+.btn--accent {
+  background: var(--accent-color);
+  color: #fff;
+  border: 0;
+}
+
+/*
+* APP HEADER
+* */
+
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 28px;
+  border-bottom: 1px solid var(--border-light-color);
+}
+
+.app-header__brand {
+  font-size: 1.8rem;
+  font-weight: bold;
+
+  .app-header__brand-link {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    gap: 13px;
+    color: var(--text-bold-color);
+  }
+
+  .app-header__brand-icon {
+    font-size: 1.4rem;
+    background-color: var(--accent-color);
+    color: #fff;
+    padding: 13px;
+    border-radius: 15px;
+    line-height: 1;
+  }
+}
+
+.app-header__file-opts {
+  display: flex;
+  gap: 8px;
+}
+
+/*
+* APP BODY
+* */
+
+.app-body {
+  display: flex;
+}
+
+.navigation {
+  border-right: 1px solid var(--border-light-color);
+  padding: 35px 30px;
+  width: 300px;
+
+  .navigation__header {
+    margin-bottom: 35px;
+  }
+
+  .navigation__title {
+    font-size: 1rem;
+  }
+
+  .navigation__tagline {
+    font-size: .9rem;
+  }
+
+  .navigation__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .navigation__list-btn {
+    border: 0;
+    background: 0;
+    cursor: pointer;
+    padding: 16px 12px;
+    width: 100%;
+    text-align: left;
+    color: inherit;
+    border-radius: 8px;
+    text-transform: uppercase;
+    transition: 0.12s;
+
+    &:hover {
+      background: var(--accent-color-transparent);
+      color: var(--accent-color);
+    }
+  }
+
+  .navigation__list-btn-icon {
+    margin-right: 12px;
+    font-size: 1.5rem;
+  }
+}
+
+.resume-editor {
+  flex: 1;
+  background: var(--bg-gray-color);
+  padding: 55px 35px;
+
+  .editor {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .editor__title {
+    color: var(--text-bold-color);
+    font-size: 2rem;
+    margin-bottom: 20px;
+  }
+
+  .editor__field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .editor__field-group {
+    display: flex;
+    gap: 8px;
+  }
+
+  .editor__field-label {
+    font-weight: bold;
+  }
+
+  .editor__field-input {
+    background: #fff;
+    border: 1px solid var(--border-light-color);
+    outline: 0;
+    padding: 12px 15px;
+    border-radius: 8px;
+    width: 100%;
+
+    &:focus {
+      border: 1px solid var(--accent-color);
+      outline: 2px solid var(--accent-color-transparent);
+    }
+  }
+
+  .editor__field-textarea {
+    width: 100%;
+    height: 124px;
+    resize: none;
+  }
+
+  .editor__btn {
+    align-self: self-end;
+  }
+
+  .editor__opts {
+    display: flex;
+    justify-content: end;
+    align-items: center;
+    padding: 15px 0;
+    border-top: 1px solid var(--border-light-color);
+  }
+}
+
+.resume-preview {
+  flex: 1;
+  background: var(--bg-dark-gray-color);
+  padding: 50px;
+}
+
+.resume {
+  background: #fff;
+  color: var(--text-light-color);
+  padding: 35px 60px;
+  border-top: 8px solid #000;
+  user-select: none;
+
+  .resume__personal-details {
+    display: flex;
+    justify-content: space-between;
+    padding: 25px 0;
+  }
+
+  .resume__fullname {
+    color: var(--text-bold-color);
+  }
+
+  .resume__contact-details {
+    list-style: none;
+    padding: 0;
+  }
+
+  .resume__background {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding: 25px 0;
+  }
+
+  .resume__section-title {
+    text-transform: uppercase;
+    font-size: 1rem;
+    border-bottom: 1px solid var(--border-light-color);
+    margin-bottom: 12px;
+    color: var(--text-bold-color);
+  }
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+
+  .item__period {
+    align-self: self-end;
+    font-size: .8rem;
+  }
+  
+  .item__position {
+    color: var(--text-bold-color);
+    font-size: 1.2rem;
+  }
+
+  .item__desc {
+    margin-top: 8px;
+  }
+}

@@ -1,54 +1,64 @@
-export default function ResumePreview() {
+function JobItem({ job }) {
+  return (
+    <article className="item">
+      <time className="item__period" dateTime={job.startDate.split('-')[0] + '/' + job.endDate.split('-')[0]}>
+        {job.startDate} – {job.endDate}
+      </time>
+      <h4 className="item__position">{job.title}</h4>
+      <p className="item__company">{job.employer}</p>
+      <p className="item__desc">{job.description}</p>
+    </article>
+  )
+}
+
+function EducationItem({ education }) {
+  return (
+    <article className="item">
+      <time className="item__period" dateTime={education.startDate.split('-')[0] + '/' + education.endDate.split('-')[0]}>
+        {education.startDate} – {education.endDate}
+      </time>
+      <h4 className="item__position">{education.degree}</h4>
+      <p className="item__company">{education.school}</p>
+    </article>
+  )
+}
+
+export default function ResumePreview({ resume }) {
   return (
     <div className="resume-preview">
       <div className="resume">
         <div className="resume__personal-details">
           <div>
-            <h1 className="resume__fullname">Alex Morgan</h1>
-            <p className="resume__professional-title">Senior Product Designer</p>
+            <h1 className="resume__fullname">{resume.personal.firstName + ' ' + resume.personal.lastName}</h1>
+            <p className="resume__professional-title">{resume.personal.professionalTitle}</p>
           </div>
           <ul className="resume__contact-details">
-            <li className="resume__contact-details__item">San Francisco, CA</li>
-            <li className="resume__contact-details__item">alex.morgan@gmail.com</li>
-            <li className="resume__contact-details__item">+1 (415) 555-0128</li>
-            <li className="resume__contact-details__item">alexmorgan.design</li>
+            <li className="resume__contact-details__item">{resume.personal.location}</li>
+            <li className="resume__contact-details__item">{resume.personal.email}</li>
+            <li className="resume__contact-details__item">{resume.personal.phone}</li>
+            <li className="resume__contact-details__item">{resume.personal.link}</li>
           </ul>
         </div>
         <div className="resume__background">
           <section className="resume__section">
             <h2 className="resume__section-title">Profile</h2>
-            <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Neque, minima sunt voluptatem cumque fugiat beatae impedit nostrum? Animi temporibus dignissimos quasi perferendis necessitatibus ab, nam quidem eaque, odio fuga saepe.</p>
+            <p>{resume.personal.summary}</p>
           </section>
 
           <section className="resume__section">
             <h2 className="resume__section-title">Experience</h2>
-            <article className="item">
-              <time className="item__period" dateTime="2025/2026">
-                {2025} – {2026}
-              </time>
-              <h4 className="item__position">Senior Developer</h4>
-              <p className="item__company">Company Name</p>
-              <p className="item__desc">Lorem ipsum dolor sit amet consectetur adipisicing elit. Nam et ab repellendus doloribus cum id nemo nostrum alias? Rerum, iure! Ullam asperiores, voluptates at ut facilis earum molestiae illo debitis.</p>
-            </article>
+            {resume.experience.map(job => <JobItem key={job.id} job={job} />)}
           </section>
 
           <section className="resume__section">
             <h2 className="resume__section-title">Education</h2>
-            <article className="item">
-              <time className="item__period" dateTime="2025/2026">
-                {2025} – {2026}
-              </time>
-              <h4 className="item__position">Full-Stack Developer</h4>
-              <p className="item__company">The Odin Project</p>
-            </article>
+            {resume.education.map(edu => <EducationItem key={edu.id} education={edu} />)}
           </section>
 
           <section className="resume__section">
             <h2 className="resume__section-title">Skills</h2>
             <ul>
-              <li>HTML</li>
-              <li>CSS</li>
-              <li>JavaScript</li>
+              {resume.skills.map(skill => <li key={skill.id}>{skill.title}</li>)}
             </ul>
           </section>
         </div>

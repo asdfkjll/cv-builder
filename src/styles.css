@@ -304,7 +304,6 @@ body {
 }
 
 .panel__btn--on {
-    background: var(--accent-color-transparent);
     color: var(--accent-color);
     border-bottom: 1px solid var(--accent-color);
 }

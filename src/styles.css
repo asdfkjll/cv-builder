@@ -169,6 +169,22 @@ body {
   background: var(--bg-gray-color);
   padding: 55px 35px;
 
+  .resume-editor__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+
+    .btn {
+      border: 1px solid var(--accent-color);
+      color: var(--accent-color);
+      padding: 0;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+    }
+  }
+
   .editor {
     display: flex;
     flex-direction: column;
@@ -179,7 +195,6 @@ body {
     text-transform: capitalize;
     color: var(--text-bold-color);
     font-size: 2rem;
-    margin-bottom: 20px;
   }
 
   .editor__field {

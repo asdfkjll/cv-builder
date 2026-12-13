@@ -40,27 +40,47 @@ export default function ResumePreview({ resume }) {
           </ul>
         </div>
         <div className="resume__background">
-          <section className="resume__section">
-            <h2 className="resume__section-title">Profile</h2>
-            <p>{resume.personal.summary}</p>
-          </section>
+          {
+            resume.personal.summary
+              ? (
+                <section className="resume__section">
+                  <h2 className="resume__section-title">Profile</h2>
+                  <p>{resume.personal.summary}</p>
+                </section>
+              ) : null
+          }
 
-          <section className="resume__section">
-            <h2 className="resume__section-title">Experience</h2>
-            {resume.experience.map(job => <JobItem key={job.id} job={job} />)}
-          </section>
+          {
+            resume.experience.length !== 0
+              ? (
+                <section className="resume__section">
+                  <h2 className="resume__section-title">Experience</h2>
+                  {resume.experience.map(job => <JobItem key={job.id} job={job} />)}
+                </section>
+              ) : null
+          }
 
-          <section className="resume__section">
-            <h2 className="resume__section-title">Education</h2>
-            {resume.education.map(edu => <EducationItem key={edu.id} education={edu} />)}
-          </section>
+          {
+            resume.education.length !== 0
+              ? (
+                <section className="resume__section">
+                  <h2 className="resume__section-title">Education</h2>
+                  {resume.education.map(edu => <EducationItem key={edu.id} education={edu} />)}
+                </section>
+              ) : null
+          }
 
-          <section className="resume__section">
-            <h2 className="resume__section-title">Skills</h2>
-            <ul>
-              {resume.skills.map(skill => <li key={skill.id}>{skill.title}</li>)}
-            </ul>
-          </section>
+          {
+            resume.skills.length !== 0
+              ? (
+                <section className="resume__section">
+                  <h2 className="resume__section-title">Skills</h2>
+                  <ul>
+                    {resume.skills.map(skill => <li key={skill.id}>{skill.title}</li>)}
+                  </ul>
+                </section>
+              ) : null
+          }
         </div>
       </div>
     </div>

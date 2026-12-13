@@ -452,7 +452,9 @@ export default function ResumeSectionEditor({ resume, setResume, activeSection }
     case 'personal':
       content = (
         <>
-          <h2 className="editor__title">{activeSection}</h2>
+          <div className="resume-editor__header">
+            <h2 className="editor__title">{activeSection}</h2>
+          </div>
           <PersonalForm resume={resume} setResume={setResume} />
         </>
       )
@@ -460,7 +462,12 @@ export default function ResumeSectionEditor({ resume, setResume, activeSection }
     case 'experience':
       content = (
         <>
-          <h2 className="editor__title">{activeSection}</h2>
+          <div className="resume-editor__header">
+            <h2 className="editor__title">{activeSection}</h2>
+            <button onClick={handleAddExperience} className="btn">
+              <span className="navigation__list-btn-icon material-symbols-outlined">add</span>
+            </button>
+          </div>
 
           {
             resume.experience.map(e => (
@@ -473,17 +480,18 @@ export default function ResumeSectionEditor({ resume, setResume, activeSection }
               </Panel>
             ))
           }
-
-          <div className="resume-editor__content-actions">
-            <button onClick={handleAddExperience} className="btn btn--accent">Add</button>
-          </div>
         </>
       )
       break
     case 'education':
       content = (
         <>
-          <h2 className="editor__title">{activeSection}</h2>
+          <div className="resume-editor__header">
+            <h2 className="editor__title">{activeSection}</h2>
+            <button onClick={handleAddEducation} className="btn">
+              <span className="navigation__list-btn-icon material-symbols-outlined">add</span>
+            </button>
+          </div>
 
           {
             resume.education.map(e => (
@@ -496,17 +504,18 @@ export default function ResumeSectionEditor({ resume, setResume, activeSection }
               </Panel>
             ))
           }
-
-          <div className="resume-editor__content-actions">
-            <button onClick={handleAddEducation} className="btn btn--accent">Add</button>
-          </div>
         </>
       )
       break
     case 'skills':
       content = (
         <>
-          <h2 className="editor__title">{activeSection}</h2>
+          <div className="resume-editor__header">
+            <h2 className="editor__title">{activeSection}</h2>
+            <button onClick={handleAddSkill} className="btn">
+              <span className="navigation__list-btn-icon material-symbols-outlined">add</span>
+            </button>
+          </div>
 
           {
             resume.skills.map(e => (
@@ -519,10 +528,6 @@ export default function ResumeSectionEditor({ resume, setResume, activeSection }
               </Panel>
             ))
           }
-
-          <div className="resume-editor__content-actions">
-            <button onClick={handleAddSkill} className="btn btn--accent">Add</button>
-          </div>
         </>
       )
       break

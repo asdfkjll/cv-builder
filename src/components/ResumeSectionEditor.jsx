@@ -143,6 +143,15 @@ function ExperienceForm({ experience, resume, setResume }) {
     )
   }
 
+  function handleRemove() {
+    setResume(
+      {
+        ...resume,
+        experience: resume.experience.filter((item) => item.id !== experience.id)
+      }
+    )
+  }
+
   return (
     <form className="editor">
       <div className="editor__field">
@@ -231,6 +240,12 @@ function ExperienceForm({ experience, resume, setResume }) {
           onChange={e => handleSetExperience(e.target.value, 'description')}
         />
       </div>
+
+      <div className="editor__opts">
+        <button className="btn btn--err" type="button" onClick={handleRemove}>
+          <span className="navigation__list-btn-icon material-symbols-outlined">delete</span>
+        </button>
+      </div>
     </form>
   )
 }
@@ -249,6 +264,15 @@ function EducationForm({ education, resume, setResume }) {
             ...e, [keyTarget]: newValue
           }
           : e)
+      }
+    )
+  }
+
+  function handleRemove() {
+    setResume(
+      {
+        ...resume,
+        education: resume.education.filter((item) => item.id !== education.id)
       }
     )
   }
@@ -328,6 +352,12 @@ function EducationForm({ education, resume, setResume }) {
           onChange={e => handleSetEducation(e.target.value, 'location')}
         />
       </div>
+
+      <div className="editor__opts">
+        <button className="btn btn--err" type="button" onClick={handleRemove}>
+          <span className="navigation__list-btn-icon material-symbols-outlined">delete</span>
+        </button>
+      </div>
     </form>
   )
 }
@@ -346,6 +376,15 @@ function SkillForm({ skill, resume, setResume }) {
             ...e, [keyTarget]: newValue
           }
           : e)
+      }
+    )
+  }
+
+  function handleRemove() {
+    setResume(
+      {
+        ...resume,
+        skills: resume.skills.filter((item) => item.id !== skill.id)
       }
     )
   }
@@ -374,6 +413,12 @@ function SkillForm({ skill, resume, setResume }) {
           value={get().category}
           onChange={e => handleSetSkill(e.target.value, 'category')}
         />
+      </div>
+
+      <div className="editor__opts">
+        <button className="btn btn--err" type="button" onClick={handleRemove}>
+          <span className="navigation__list-btn-icon material-symbols-outlined">delete</span>
+        </button>
       </div>
     </form>
   )

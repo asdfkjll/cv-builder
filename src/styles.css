@@ -1,6 +1,8 @@
 :root {
   --accent-color: #6956D9;
   --accent-color-transparent: #6956D935;
+  --err-color: #dd2656;
+  --err-color-transparent: #dd265635;
   --text-bold-color: #252438;
   --text-light-color: #7A7A8C;
   --border-light-color: #d4d4df;
@@ -50,6 +52,19 @@ body {
   background: var(--accent-color);
   color: #fff;
   border: 0;
+}
+
+.btn--err {
+  width: fit-content;
+  background: var(--err-color-transparent);
+  color: var(--err-color);
+  border: 0;
+  transition: .12s;
+
+  &:hover {
+    background: var(--err-color);
+    color: #fff; 
+  }
 }
 
 /*

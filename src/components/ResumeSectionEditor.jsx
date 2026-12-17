@@ -242,7 +242,7 @@ function ExperienceForm({ experience, resume, setResume }) {
       </div>
 
       <div className="editor__opts">
-        <button className="btn btn--err" type="button" onClick={handleRemove}>
+        <button className="btn btn--remove" type="button" onClick={handleRemove}>
           <span className="navigation__list-btn-icon material-symbols-outlined">delete</span>
         </button>
       </div>
@@ -354,7 +354,7 @@ function EducationForm({ education, resume, setResume }) {
       </div>
 
       <div className="editor__opts">
-        <button className="btn btn--err" type="button" onClick={handleRemove}>
+        <button className="btn btn--remove" type="button" onClick={handleRemove}>
           <span className="navigation__list-btn-icon material-symbols-outlined">delete</span>
         </button>
       </div>
@@ -416,7 +416,7 @@ function SkillForm({ skill, resume, setResume }) {
       </div>
 
       <div className="editor__opts">
-        <button className="btn btn--err" type="button" onClick={handleRemove}>
+        <button className="btn btn--remove" type="button" onClick={handleRemove}>
           <span className="navigation__list-btn-icon material-symbols-outlined">delete</span>
         </button>
       </div>
@@ -430,45 +430,29 @@ export default function ResumeSectionEditor({ resume, setResume, activeSection }
   const [activeEducation, setActiveEducation] = useState(0)
   const [activeSkill, setActiveSkill] = useState(0)
 
-  function handleAddExperience() {
-    const resumeCopy = { ...resume }
-    resumeCopy.addExperience()
-    setResume(resumeCopy)
-  }
-
-  function handleAddEducation() {
-    const resumeCopy = { ...resume }
-    resumeCopy.addEducation()
-    setResume(resumeCopy)
-  }
-
-  function handleAddSkill() {
-    const resumeCopy = { ...resume }
-    resumeCopy.addSkill()
-    setResume(resumeCopy)
+  const handleAdd = {
+    copy: { ...resume },
+    experience() {
+      this.copy.addExperience()
+      setResume(this.copy)
+    },
+    education() {
+      this.copy.addEducation()
+      setResume(this.copy)
+    },
+    skills() {
+      this.copy.addSkill()
+      setResume(this.copy)
+    }
   }
 
   switch (activeSection) {
     case 'personal':
-      content = (
-        <>
-          <div className="resume-editor__header">
-            <h2 className="editor__title">{activeSection}</h2>
-          </div>
-          <PersonalForm resume={resume} setResume={setResume} />
-        </>
-      )
+      content = <PersonalForm resume={resume} setResume={setResume} />
       break
     case 'experience':
       content = (
         <>
-          <div className="resume-editor__header">
-            <h2 className="editor__title">{activeSection}</h2>
-            <button onClick={handleAddExperience} className="btn">
-              <span className="navigation__list-btn-icon material-symbols-outlined">add</span>
-            </button>
-          </div>
-
           {
             resume.experience.map(e => (
               <Panel key={e.id} title={e.title} isActive={activeExperience === e.id} onShow={
@@ -486,13 +470,6 @@ export default function ResumeSectionEditor({ resume, setResume, activeSection }
     case 'education':
       content = (
         <>
-          <div className="resume-editor__header">
-            <h2 className="editor__title">{activeSection}</h2>
-            <button onClick={handleAddEducation} className="btn">
-              <span className="navigation__list-btn-icon material-symbols-outlined">add</span>
-            </button>
-          </div>
-
           {
             resume.education.map(e => (
               <Panel key={e.id} title={e.degree} isActive={activeEducation === e.id} onShow={
@@ -510,13 +487,6 @@ export default function ResumeSectionEditor({ resume, setResume, activeSection }
     case 'skills':
       content = (
         <>
-          <div className="resume-editor__header">
-            <h2 className="editor__title">{activeSection}</h2>
-            <button onClick={handleAddSkill} className="btn">
-              <span className="navigation__list-btn-icon material-symbols-outlined">add</span>
-            </button>
-          </div>
-
           {
             resume.skills.map(e => (
               <Panel key={e.id} title={e.title} isActive={activeSkill === e.id} onShow={
@@ -537,7 +507,22 @@ export default function ResumeSectionEditor({ resume, setResume, activeSection }
 
   return (
     <div className="resume-editor">
-      {content}
+      <div className="resume-editor__header">
+        <h2 className="editor__title">{activeSection}</h2>
+        {
+          Array.isArray(resume[activeSection])
+            ? (
+              <button onClick={() => handleAdd[activeSection]()} className="btn">
+                <span className="navigation__list-btn-icon material-symbols-outlined">add</span>
+              </button>
+            )
+            : null
+        }
+      </div>
+
+      <div className="resume-editor__body">
+        {content}
+      </div>
     </div>
   )
 }

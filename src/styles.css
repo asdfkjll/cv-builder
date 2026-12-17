@@ -26,6 +26,10 @@
 }
 
 #root {
+  height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
 }
 
 body {
@@ -39,9 +43,10 @@ body {
   background: 0;
   border: 1px solid var(--border-light-color);
   border-radius: 8px;
-  padding: 12px 20px;
+  padding: 10px 20px;
   vertical-align: middle;
   cursor: pointer;
+  font-size: .85rem;
 
   .btn-icon {
     margin-right: 5px;
@@ -54,11 +59,13 @@ body {
   border: 0;
 }
 
-.btn--err {
+.btn--remove {
   width: fit-content;
-  background: var(--err-color-transparent);
+  background: transparent;
   color: var(--err-color);
   border: 0;
+  border-radius: 50%;
+  padding: 15px;
   transition: .12s;
 
   &:hover {
@@ -75,12 +82,13 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 20px 28px;
+  padding: 30px 28px;
   border-bottom: 1px solid var(--border-light-color);
+  height: 56px;
 }
 
 .app-header__brand {
-  font-size: 1.8rem;
+  font-size: 1.55rem;
   font-weight: bold;
 
   .app-header__brand-link {
@@ -92,10 +100,10 @@ body {
   }
 
   .app-header__brand-icon {
-    font-size: 1.4rem;
+    font-size: 1.2rem;
     background-color: var(--accent-color);
     color: #fff;
-    padding: 13px;
+    padding: 12px;
     border-radius: 15px;
     line-height: 1;
   }
@@ -112,12 +120,15 @@ body {
 
 .app-body {
   display: flex;
+  flex: 1;
+  min-height: 0;
 }
 
 .navigation {
   border-right: 1px solid var(--border-light-color);
   padding: 35px 30px;
-  width: 300px;
+  width: 240px;
+  overflow-y: auto;
 
   .navigation__header {
     margin-bottom: 35px;
@@ -151,6 +162,7 @@ body {
     border-radius: 8px;
     text-transform: uppercase;
     transition: 0.12s;
+    font-size: .8rem;
 
     &:hover {
       background: var(--accent-color-transparent);
@@ -168,6 +180,8 @@ body {
   flex: 1;
   background: var(--bg-gray-color);
   padding: 55px 35px;
+  display: flex;
+  flex-direction: column;
 
   .resume-editor__header {
     display: flex;
@@ -183,6 +197,12 @@ body {
       height: 50px;
       border-radius: 50%;
     }
+  }
+  
+  .resume-editor__body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
   }
 
   .editor {
@@ -251,47 +271,66 @@ body {
 }
 
 .resume-preview {
+  --page-width: 794px;
+  --page-height: 1123px;
+  --page-scale: 0.65;
+  --zoom: 1;
+  --final-scale: calc(var(--page-scale) * var(--zoom));
   flex: 1;
+  min-width: 0;
+  min-height: 0;
   background: var(--bg-dark-gray-color);
   padding: 50px;
+  overflow: auto;
+  display: grid;
+  place-items: center;
 }
 
 .resume {
+  width: var(--page-width);
+  height: var(--page-height);
+  aspect-ratio: 210 / 297;
+  transform: scale(var(--final-scale));
+  transform-origin: top left;
+  box-sizing: border-box;
   background: #fff;
   color: var(--text-light-color);
   padding: 35px 60px;
   border-top: 8px solid #000;
   user-select: none;
+  overflow: hidden;
+  position: relative;
+}
 
-  .resume__personal-details {
-    display: flex;
-    justify-content: space-between;
-    padding: 25px 0;
-  }
+.resume__personal-details {
+  display: flex;
+  justify-content: space-between;
+  padding: 25px 0;
+}
 
-  .resume__fullname {
-    color: var(--text-bold-color);
-  }
+.resume__fullname {
+  color: var(--text-bold-color);
+}
 
-  .resume__contact-details {
-    list-style: none;
-    padding: 0;
-  }
+.resume__contact-details {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
 
-  .resume__background {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-    padding: 25px 0;
-  }
+.resume__background {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  padding: 25px 0;
+}
 
-  .resume__section-title {
-    text-transform: uppercase;
-    font-size: 1rem;
-    border-bottom: 1px solid var(--border-light-color);
-    margin-bottom: 12px;
-    color: var(--text-bold-color);
-  }
+.resume__section-title {
+  text-transform: uppercase;
+  font-size: 1rem;
+  border-bottom: 1px solid var(--border-light-color);
+  margin-bottom: 12px;
+  color: var(--text-bold-color);
 }
 
 .item {

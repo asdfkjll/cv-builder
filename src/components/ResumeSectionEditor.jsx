@@ -166,68 +166,6 @@ Editor.group = ({ children }) => (
   </div>
 )
 
-function SkillForm({ skill, resume, setResume }) {
-  function get() {
-    return resume.skills.find(e => e.id === skill.id)
-  }
-
-  function handleSetSkill(newValue, keyTarget) {
-    setResume(
-      {
-        ...resume,
-        skills: resume.skills.map(e => e.id === skill.id
-          ? {
-            ...e, [keyTarget]: newValue
-          }
-          : e)
-      }
-    )
-  }
-
-  function handleRemove() {
-    setResume(
-      {
-        ...resume,
-        skills: resume.skills.filter((item) => item.id !== skill.id)
-      }
-    )
-  }
-
-  return (
-    <form className="editor">
-      <div className="editor__field">
-        <label className="editor__field-label" htmlFor="skill">Skill</label>
-        <input
-          className="editor__field-input"
-          id="skill"
-          name="skill"
-          type="text"
-          value={get().title}
-          onChange={e => handleSetSkill(e.target.value, 'title')}
-        />
-      </div>
-
-      <div className="editor__field">
-        <label className="editor__field-label" htmlFor="skill">Category</label>
-        <input
-          className="editor__field-input"
-          id="category"
-          name="category"
-          type="text"
-          value={get().category}
-          onChange={e => handleSetSkill(e.target.value, 'category')}
-        />
-      </div>
-
-      <div className="editor__opts">
-        <button className="btn btn--remove" type="button" onClick={handleRemove}>
-          <span className="navigation__list-btn-icon material-symbols-outlined">delete</span>
-        </button>
-      </div>
-    </form>
-  )
-}
-
 export default function ResumeSectionEditor({ resume, setResume, activeSection }) {
   let content
   const expItem = resume.experience.find(item => item.isPresent === true)
